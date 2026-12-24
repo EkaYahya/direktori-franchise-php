@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /includes/
+Disallow: /install.php
+Disallow: /storage/
+Disallow: /migrations/
+Disallow: /whatsapp/
+Sitemap: https://seputarfranchise.id/sitemap.xml

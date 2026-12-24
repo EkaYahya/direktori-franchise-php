@@ -1,0 +1,29 @@
+{
+  "name": "SeputarFranchise.id",
+  "short_name": "Seputar",
+  "lang": "id",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#064249",
+  "background_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "maskable-icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

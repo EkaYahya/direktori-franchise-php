@@ -1,0 +1,25 @@
+# Credentials: never commit
+config.local.php
+config.production.php
+.env
+
+# Old local backup copy that holds credentials
+sabar/
+
+# Content uploaded through the admin panel lives on the server
+assets/uploads/*
+!assets/uploads/.gitkeep
+!assets/uploads/.htaccess
+
+# Runtime files
+storage/*
+!storage/.htaccess
+error_log
+*.log
+
+# Build output and tooling
+*.zip
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

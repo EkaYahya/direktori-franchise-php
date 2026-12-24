@@ -1,0 +1,392 @@
+/* Direction: DESIGN.md. White base, marigold #FFB020 as the only accent, charcoal text. Teal lives only inside the logo asset. */
+:root {
+    --ink: #1f2329;
+    --muted: #5f6670;
+    --surface: #fff;
+    --page: #fff;
+    --cream: #fff8eb;
+    --marigold: #ffb020;
+    --marigold-dark: #f29d00;
+    --marigold-soft: #fff3d6;
+    --amber-text: #7a4f00;
+    --line: #ececec;
+    --line-strong: #d9dbde;
+    --radius: 12px;
+    --gutter: clamp(16px, 4vw, 52px);
+    /* Plus Jakarta Sans: rounded, wide-set numerals that keep long rupiah figures readable; the admin uses it too. */
+    --display: "Plus Jakarta Sans", system-ui, sans-serif;
+    /* One spacing scale, applied on one side only, so neighbouring sections never stack their padding. */
+    --space-section: clamp(40px, 5vw, 64px);
+    --space-band: clamp(36px, 4.5vw, 56px);
+    --space-head: clamp(16px, 1.6vw, 20px);
+    /* old token names still read by platform.css; mapped to the new palette so no teal remains */
+    --teal: var(--ink);
+    --teal-dark: #111418;
+    --tint: var(--cream);
+    --track: var(--marigold-soft);
+    --paper: var(--page);
+    --forest: var(--ink);
+    --forest-dark: #111418;
+    --leaf: var(--marigold);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 92px; }
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 400 1rem/1.6 var(--display);
+    overflow-wrap: anywhere;
+}
+h1, h2, h3, p, figure, blockquote, dl, dd { margin: 0; }
+h1, h2, h3 { color: var(--ink); font-family: var(--display); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+h1 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); }
+h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+h3 { font-size: 1.1rem; letter-spacing: -.01em; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+a[href], button, summary, select, label[for] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.container { width: min(100%, 1240px); margin-inline: auto; padding-inline: var(--gutter); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: fixed; top: 8px; left: var(--gutter); z-index: 20; padding: 8px 16px; background: var(--surface); transform: translateY(calc(-100% - 16px)); }
+.skip-link:focus { transform: none; }
+
+/* Identity motif: a short marigold bar before section titles, the one repeated gesture across every page. */
+.title-mark { display: flex; align-items: center; gap: 12px; }
+.title-mark::before { content: ""; flex: none; width: 5px; height: 1.05em; border-radius: 3px; background: var(--marigold); }
+
+/* Header: white with the full-color logo, as the kit specifies for light backgrounds. */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; position: relative; }
+.site-logo { display: inline-block; max-width: 100%; }
+.site-logo img { width: clamp(180px, 19vw, 236px); height: auto; }
+.desktop-nav, .footer-main nav, .footer-bottom nav { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 28px; }
+.desktop-nav { margin-left: auto; }
+.desktop-nav a, .mobile-nav a, .site-footer a { text-decoration: none; }
+.desktop-nav a { color: var(--ink); font-weight: 500; font-size: .95rem; }
+.desktop-nav a:hover, .desktop-nav [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--marigold); text-underline-offset: 8px; }
+.mobile-nav { display: none; }
+
+/* Buttons: marigold with charcoal text (8.6:1). Hover darkens and underlines, so the state never relies on color alone. */
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
+.btn-primary, .btn-outline {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 46px; max-width: 100%; padding: 10px 20px;
+    border: 1px solid transparent; border-radius: 10px;
+    text-align: center; text-decoration: none; font-size: .95rem; font-weight: 700; line-height: 1.3;
+    transition: background-color .18s, border-color .18s;
+}
+.btn-primary { color: var(--ink); background: var(--marigold); }
+.btn-primary:hover { background: var(--marigold-dark); text-decoration: underline; text-underline-offset: 3px; }
+.btn-primary:active, .btn-outline:active { transform: translateY(1px); }
+.btn-outline { color: var(--ink); border-color: var(--line-strong); background: var(--surface); }
+.btn-outline:hover { border-color: var(--ink); }
+.text-link { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--marigold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.actions .text-link, .section-heading .text-link, .about-copy .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+.text-link:hover { text-decoration-thickness: 3px; }
+
+/* Hero: centered search on a cream wash. The wash is the page's only gradient: it marks where search starts and fades into the catalog. */
+.home-hero { padding-block: clamp(28px, 4vw, 48px) clamp(20px, 2.6vw, 32px); background: linear-gradient(var(--cream), var(--page)); text-align: center; }
+.home-hero h1 { max-width: 22ch; margin-inline: auto; }
+.hero-intro { max-width: 58ch; margin: 14px auto 0; color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.1rem); }
+/* Shadow: the search bar floats over the wash as the one raised element on the page. */
+.hero-search {
+    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto; align-items: stretch;
+    max-width: 980px; margin: clamp(24px, 3vw, 36px) auto 0; padding: 8px;
+    border: 1px solid var(--line); border-radius: 18px; background: var(--surface);
+    box-shadow: 0 12px 32px #1f23291a; text-align: left;
+}
+.search-field { display: grid; align-content: center; gap: 2px; min-width: 0; padding: 8px 16px; border-right: 1px solid var(--line); }
+.search-field > span, .search-field > label { color: var(--muted); font-size: .78rem; font-weight: 700; }
+.search-field input, .search-field select { width: 100%; min-width: 0; min-height: 30px; padding: 0; border: 0; background: transparent; color: var(--ink); font-size: 1rem; }
+.search-field input::placeholder { color: var(--muted); opacity: 1; }
+/* Focus ring sits on the whole field, inside its padding, instead of a box that spills past the label. */
+.search-field { border-radius: 12px; }
+.search-field:focus-within { box-shadow: inset 0 0 0 2px var(--ink); }
+.search-field input:focus-visible, .search-field select:focus-visible { outline: none; }
+
+/* Brand suggestions: a menu under the name field, so the shadow marks it as floating over the page. */
+.search-name { position: relative; }
+.suggest-list {
+    position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; right: 0;
+    max-height: min(360px, 60vh); overflow-y: auto; margin: 0; padding: 6px; list-style: none;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 16px 32px #1f232924;
+}
+.suggest-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; min-height: 48px; padding: 8px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; }
+.suggest-list a:hover, .suggest-list [aria-selected="true"] a { background: var(--marigold-soft); }
+.suggest-name { font-weight: 700; }
+.suggest-name mark { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--marigold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.suggest-cat { grid-column: 1; color: var(--muted); font-size: .82rem; }
+.suggest-money { grid-column: 2; grid-row: 1 / span 2; color: var(--ink); font-size: .88rem; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.suggest-empty { padding: 12px 10px; color: var(--muted); font-size: .92rem; }
+.search-submit { min-height: 56px; border-radius: 12px; padding-inline: 26px; }
+
+/* Help banner: a full-width row between card rows, short so it interrupts the catalog without pushing it down. */
+.grid-interlude { grid-column: 1 / -1; }
+.home-banner {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 28px; overflow: hidden;
+    padding: clamp(18px, 2.4vw, 26px) clamp(18px, 3vw, 36px); border: 1px solid #f3dfb4; border-radius: var(--radius); background: var(--cream);
+}
+.home-banner-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 24px; }
+.home-banner-copy h2 { grid-column: 1; font-size: clamp(1.15rem, 1.8vw, 1.4rem); }
+.home-banner-copy p { grid-column: 1; max-width: 60ch; color: var(--muted); font-size: .95rem; }
+.home-banner-copy .btn-primary { grid-column: 2; grid-row: 1 / span 2; }
+.home-banner-art { width: auto; height: 128px; max-width: 240px; object-fit: contain; }
+
+/* Sections */
+.home-section { padding-block: var(--space-section) 0; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 10px 24px; flex-wrap: wrap; margin-bottom: var(--space-head); }
+.home-hero + .home-section { padding-top: clamp(24px, 3vw, 36px); }
+.section-heading p { color: var(--muted); margin-top: 8px; }
+
+/* Filter chips: each chip is a link that applies one filter on the server. */
+.chip-group { display: grid; gap: 8px; margin-bottom: 12px; }
+/* Wide screens: the label sits beside its chips, the filter rows read like a form and the catalog starts higher. */
+@media (min-width: 741px) { .chip-group { grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 12px; } }
+.chip-label { color: var(--muted); font-size: .85rem; font-weight: 700; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+    display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 44px; padding: 8px 16px;
+    border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface);
+    color: var(--ink); font-size: .9rem; font-weight: 500; text-decoration: none; white-space: nowrap;
+    transition: border-color .18s, background-color .18s;
+}
+.chip:hover { border-color: var(--ink); }
+/* Active chip is filled, so the current filter reads at a glance (ink on marigold, 8.6:1). */
+.chip[aria-current] { border-color: var(--marigold); background: var(--marigold); font-weight: 700; }
+.chip-count { min-width: 22px; padding: 0 6px; border-radius: 6px; background: var(--cream); color: var(--amber-text); font-size: .78rem; font-weight: 700; text-align: center; }
+.chip[aria-current] .chip-count { background: var(--surface); }
+
+.catalog-status { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 18px; margin: 14px 0 14px; color: var(--muted); font-size: .92rem; }
+.catalog-status strong { color: var(--ink); }
+.catalog-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.sort-form { display: flex; align-items: center; gap: 8px; }
+.sort-form label { font-weight: 700; color: var(--ink); }
+.sort-form select { min-height: 44px; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.sort-form .btn-outline { min-height: 44px; padding-inline: 14px; }
+.catalog-note { margin-top: 16px; color: var(--muted); font-size: .88rem; }
+.catalog-more { display: flex; justify-content: center; margin-top: 24px; }
+.catalog-more .btn-outline { min-width: 260px; }
+.brands-grid > [data-extra].is-folded { display: none; }
+.catalog-categories { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; padding-top: 18px; margin-top: 24px; border-top: 1px solid var(--line); font-size: .92rem; }
+.catalog-categories strong { margin-right: 6px; }
+.catalog-categories a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.catalog-categories a:hover { text-decoration-color: var(--marigold); text-decoration-thickness: 2px; }
+
+/* Form fields (lead form and other pages) */
+.field { display: grid; gap: 6px; min-width: 0; color: var(--ink); font-size: .87rem; font-weight: 700; }
+.field input, .field select, .field textarea {
+    min-width: 0; min-height: 46px; width: 100%; padding: 9px 11px;
+    color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line-strong); border-radius: 10px; font-weight: 400; font-size: 1rem;
+}
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--ink); }
+.field textarea { resize: vertical; }
+.field input::placeholder { color: var(--muted); opacity: 1; }
+
+/* Brand cards: cover, name, up to two real facts, then the modal range as the largest figure. */
+.brands-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: clamp(14px, 1.6vw, 20px); margin: 0; padding: 0; list-style: none; }
+.brands-grid > li { display: flex; min-width: 0; }
+.brand-card {
+    display: flex; flex-direction: column; width: 100%; overflow: hidden;
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+    text-decoration: none; transition: border-color .18s, transform .18s;
+}
+.brand-card:hover { border-color: var(--marigold); transform: translateY(-2px); }
+.brand-card:hover .brand-card-name { text-decoration: underline; text-decoration-color: var(--marigold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.brand-initial { display: grid; place-items: center; background: var(--marigold); color: var(--ink); font: 700 1.35rem/1 var(--display); }
+/* Cover: a real photo fills the frame; without one the logo, blurred and enlarged, gives the frame the brand's own colour. */
+.brand-card-cover, .gallery-cover { position: relative; display: grid; place-items: center; overflow: hidden; background: var(--cream); isolation: isolate; }
+.brand-card-cover { aspect-ratio: 278 / 202; }
+.cover-photo, .cover-wash { position: absolute; inset: 0; z-index: -1; }
+.cover-photo img { width: 100%; height: 100%; object-fit: cover; }
+.cover-wash img { width: 100%; height: 100%; object-fit: cover; filter: blur(28px) saturate(1.5); transform: scale(1.8); opacity: .75; }
+/* minmax(0, 1fr) keeps the logo inside its box; without it the image's natural size stretches the track. */
+.cover-logo { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: 62%; height: 58%; padding: 12px 16px; overflow: hidden; border-radius: 14px; background: var(--surface); box-shadow: 0 6px 18px #1f23291f; }
+.brand-card-cover .cover-logo img, .gallery-cover .cover-logo img { width: 100%; height: 100%; object-fit: contain; transform: none; }
+.cover-logo .brand-initial { width: 100%; height: 100%; border-radius: 10px; font-size: 2rem; }
+/* With a photo, the photo is dimmed and the logo sits centred on it, the banner layout the reference uses. */
+.has-photo .cover-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #1f232933, #1f232999); }
+.has-photo .cover-logo { width: 44%; height: 40%; padding: 8px 10px; }
+/* Type badge is white: marigold stays reserved for things you can press. */
+.brand-type { position: absolute; top: 10px; right: 10px; padding: 3px 9px; border: 1px solid #1f23291f; border-radius: 6px; background: var(--surface); color: var(--ink); font-size: .74rem; font-weight: 700; line-height: 1.3; }
+.brand-type.is-muted { color: var(--muted); }
+.brand-card-body { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; padding: 14px 16px 16px; }
+.brand-category { color: var(--muted); font-size: .8rem; font-weight: 500; line-height: 1.35; }
+.brand-card-name { color: var(--ink); font-size: 1.1rem; font-weight: 700; line-height: 1.25; }
+.brand-card-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.brand-card-stats span { display: grid; min-width: 0; }
+.brand-card-stats small { color: var(--muted); font-size: .76rem; }
+.brand-card-stats b { font-size: .92rem; font-variant-numeric: tabular-nums; }
+.brand-card-stats { margin-bottom: 4px; }
+/* margin-top: auto pins the modal figure to the card bottom so prices line up across a row. */
+.brand-card-money { display: grid; gap: 2px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+.brand-card-name { margin-bottom: 12px; }
+.money-label { color: var(--muted); font-size: .76rem; font-weight: 500; }
+.money-value { color: var(--ink); font-size: 1.25rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.brand-card-money.is-missing .money-value { color: var(--muted); font-size: .95rem; font-weight: 500; }
+.money-value .v-short { display: none; }
+/* Card WhatsApp: a sibling of the card link (no nested links), pinned beside the price. Marigold, not WhatsApp green, per DESIGN.md. */
+.brands-grid > li.brand-card-item { position: relative; }
+.has-wa .brand-card-money { padding-right: 54px; }
+/* Outline at rest, filled on hover: 32 solid buttons on one page would compete with the real calls to action. */
+.card-wa { position: absolute; right: 14px; bottom: 14px; display: grid; place-items: center; width: 44px; height: 44px; color: var(--ink); background: var(--surface); border: 1.5px solid var(--ink); border-radius: 50%; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, transform .15s ease; }
+.card-wa:hover { background: var(--marigold); border-color: var(--marigold); transform: scale(1.06); }
+.card-wa:active { transform: scale(.96); }
+.card-wa:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .card-wa { transition: none; } .card-wa:hover { transform: none; } }
+
+/* Articles */
+.article-grid, .testimonial-grid { display: grid; align-items: stretch; gap: clamp(12px, 2vw, 20px); }
+.article-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.testimonial-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 278px), 1fr)); }
+.article-card, .testimonial, .empty-state, .detail-panel { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.article-card > a { display: flex; flex-direction: column; height: 100%; text-decoration: none; }
+.article-card { transition: border-color .18s; }
+.article-card:hover { border-color: var(--marigold); }
+.article-card:hover h3 { text-decoration: underline; text-decoration-color: var(--marigold); text-underline-offset: 3px; }
+.article-card a:focus-visible { border-radius: var(--radius); }
+.article-image { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 11px 11px 0 0; background: var(--cream); }
+.article-image img { width: 100%; height: 100%; object-fit: cover; }
+.article-card-body { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 18px; }
+.article-card h3 { font-size: clamp(1.1rem, 1.8vw, 1.25rem); }
+.article-card:only-child { max-width: 720px; }
+.article-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; color: var(--muted); font-size: .92rem; }
+.article-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 14px; color: var(--muted); font-size: .82rem; }
+.article-read { margin-top: auto; padding-top: 6px; font-size: .9rem; }
+
+.empty-state { padding: clamp(20px, 4vw, 40px); }
+.empty-state p { color: var(--muted); margin: 5px 0; }
+.empty-state a { display: inline-block; margin-top: 8px; }
+
+/* About + reading guide on a cream band: the one tinted break between the white catalog and the articles. */
+.support-section { margin-top: var(--space-section); padding-block: var(--space-band); background: var(--cream); }
+.support-layout, .faq-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(24px, 7vw, 100px); }
+.support-layout > :only-child { grid-column: 1 / -1; max-width: 750px; }
+.support-layout h2 { margin-bottom: 14px; }
+.about-copy p, .steps-list p, .faq-list p { color: var(--muted); }
+.about-copy .text-link { display: inline-block; margin-top: 16px; }
+.reading-guide dl > div { padding-block: 14px; border-top: 1px solid #eadfc8; }
+.reading-guide dl > div:last-child { border-bottom: 1px solid #eadfc8; }
+.reading-guide dt { font-weight: 700; }
+.reading-guide dd { margin-top: 4px; color: var(--muted); }
+.steps-list { margin: 0; padding: 0; list-style: none; }
+.steps-list li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding-block: 13px; border-bottom: 1px solid #eadfc8; }
+.steps-list li:last-child { border-bottom: 0; }
+.steps-list li > span { display: grid; place-items: center; height: 30px; border-radius: 50%; background: var(--marigold); font-weight: 700; }
+.steps-list h3 { margin: 3px 0 5px; }
+
+.testimonial { padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+.testimonial figcaption { display: flex; align-items: center; margin-top: auto; gap: 10px; }
+.testimonial figcaption img { width: 40px; height: 40px; object-fit: cover; flex: none; border-radius: 50%; }
+.testimonial small, .testimonial-rating { display: block; color: var(--muted); font-size: .82rem; }
+
+/* FAQ */
+.faq-list { border-top: 1px solid var(--line); min-width: 0; }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 17px 2px; font-weight: 700; list-style: none; }
+.faq-list summary:hover { text-decoration: underline; text-decoration-color: var(--marigold); text-underline-offset: 4px; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; flex: none; font-size: 1.2rem; line-height: 1; }
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list p { padding: 0 2px 17px; }
+
+/* Closing contact: the marigold block at the decision moment. */
+.closing-section { padding-block: var(--space-section); }
+.contact-band {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap;
+    padding: clamp(24px, 4vw, 44px); border-radius: 18px; background: var(--marigold); color: var(--ink);
+}
+.contact-band > div:first-child { flex: 1 1 310px; min-width: 0; }
+.contact-band h2 { font-size: clamp(1.4rem, 2.4vw, 1.95rem); }
+.contact-band p { margin-top: 6px; }
+.contact-band .btn-primary { color: #fff; background: var(--ink); }
+.contact-band .btn-primary:hover { background: #000; }
+.contact-band .btn-outline { border-color: var(--ink); background: transparent; }
+.contact-band .btn-outline:hover { background: #ffc24d; }
+
+/* Footer: white, separated by a rule, full-color logo. */
+.site-footer { padding-top: clamp(32px, 3vw, 40px); border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+.site-footer .site-logo img { width: clamp(180px, 18vw, 220px); }
+.footer-main { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding-bottom: 28px; }
+.footer-main p { margin-top: 12px; max-width: 37ch; font-size: .92rem; }
+.footer-main nav, .footer-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.footer-main nav a, .footer-contact a { display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer a, .site-footer .text-link { color: var(--ink); font-weight: 500; }
+.site-footer a:hover, .site-footer .link-button:hover { text-decoration: underline; text-decoration-color: var(--marigold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; padding-block: 16px 22px; border-top: 1px solid var(--line); font-size: .82rem; }
+.footer-bottom nav { gap: 6px 18px; }
+.footer-bottom a { color: var(--muted); }
+
+/* Tablet range: three card columns before the phone's two. */
+@media (max-width: 1100px) and (min-width: 741px) {
+    .brands-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+    .hero-search { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+    .search-name { grid-column: 1 / -1; }
+    .search-field { border-right: 0; border-bottom: 1px solid var(--line); }
+    .search-submit { grid-column: 1 / -1; }
+}
+@media (max-width: 740px) {
+    html { scroll-padding-top: 76px; }
+    .header-inner { min-height: 64px; gap: 12px; }
+    .desktop-nav, .header-contact { display: none; }
+    .mobile-nav { display: block; }
+    .mobile-nav summary { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 10px; list-style: none; }
+    .mobile-nav summary::-webkit-details-marker { display: none; }
+    .menu-lines { width: 18px; height: 2px; background: var(--ink); box-shadow: 0 -6px 0 var(--ink), 0 6px 0 var(--ink); }
+    .mobile-nav[open] summary { border-color: var(--marigold); background: var(--marigold-soft); }
+    /* Shadow: the menu floats over page content, so it needs an edge the page does not have. */
+    .mobile-nav nav { display: grid; position: absolute; top: calc(100% + 1px); right: var(--gutter); left: var(--gutter); padding: 6px 14px; border: 1px solid var(--line); border-radius: 0 0 12px 12px; background: var(--surface); box-shadow: 0 12px 28px #1f23291f; }
+    .mobile-nav nav a { padding: 11px 0; font-weight: 600; }
+    .mobile-nav nav a + a { border-top: 1px solid var(--line); }
+    .home-hero { text-align: left; }
+    .home-hero h1 { margin-inline: 0; }
+    .hero-intro { margin-inline: 0; }
+    /* Kategori and modal stay side by side: one row less before the first card on a phone. */
+    .hero-search .search-field:not(.search-name) { padding-inline: 12px; }
+    .hero-search .search-field:not(.search-name) + .search-field { border-left: 1px solid var(--line); }
+    .search-submit { min-height: 48px; }
+    .home-banner { grid-template-columns: minmax(0, 1fr); }
+    .home-banner-copy { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .home-banner-copy .btn-primary { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 6px; }
+    .home-banner-art { display: none; }
+    /* Fade at the right edge says the chip row scrolls sideways. */
+    .chips { mask-image: linear-gradient(90deg, #000 86%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); }
+    .catalog-more .btn-outline { width: 100%; min-width: 0; }
+    .support-layout, .faq-layout { grid-template-columns: minmax(0, 1fr); }
+    .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-main > :first-child { grid-column: 1 / -1; }
+    /* Two cards per row on phones: friendlier than one tall column, still readable at 160px. */
+    .brands-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .cover-logo { padding: 8px 10px; border-radius: 10px; }
+    .has-photo .cover-logo { width: 50%; height: 44%; padding: 5px 6px; }
+    .brand-type { top: 6px; right: 6px; padding: 2px 7px; font-size: .7rem; }
+    .brand-card-body { padding: 10px 12px 12px; }
+    .brand-card-name { font-size: 1rem; }
+    .brand-card-stats { grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: 6px; }
+    /* One fact per card on phones keeps two rows of cards in view; the profile lists the rest. */
+    .brand-card-stats > span + span { display: none; }
+    .money-value { font-size: .98rem; overflow-wrap: anywhere; }
+    .money-value .v-full { display: none; }
+    .money-value .v-short { display: inline; }
+    .has-wa .brand-card-money { padding-right: 48px; }
+    .card-wa { right: 10px; bottom: 10px; }
+}
+@media (max-width: 460px) {
+    .sort-form { width: 100%; }
+    .sort-form select { flex: 1; min-width: 0; }
+    .footer-bottom { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+}

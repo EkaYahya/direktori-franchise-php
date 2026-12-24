@@ -1,0 +1,22 @@
+-- Additive migration; CLI runner skips existing columns.
+ALTER TABLE `brands` ADD COLUMN `slug` VARCHAR(180) NULL;
+ALTER TABLE `brands` ADD COLUMN `content` LONGTEXT NULL;
+ALTER TABLE `brands` ADD COLUMN `investment_min` BIGINT UNSIGNED NULL;
+ALTER TABLE `brands` ADD COLUMN `investment_max` BIGINT UNSIGNED NULL;
+ALTER TABLE `brands` ADD COLUMN `franchise_fee_min` BIGINT UNSIGNED NULL;
+ALTER TABLE `brands` ADD COLUMN `franchise_fee_max` BIGINT UNSIGNED NULL;
+ALTER TABLE `brands` ADD COLUMN `royalty_fee_text` VARCHAR(255) NULL;
+ALTER TABLE `brands` ADD COLUMN `estimated_bep_min_months` SMALLINT UNSIGNED NULL;
+ALTER TABLE `brands` ADD COLUMN `estimated_bep_max_months` SMALLINT UNSIGNED NULL;
+ALTER TABLE `brands` ADD COLUMN `year_established` SMALLINT UNSIGNED NULL;
+ALTER TABLE `brands` ADD COLUMN `outlet_count` INT UNSIGNED NULL;
+ALTER TABLE `brands` ADD COLUMN `minimum_space_sqm` DECIMAL(10,2) NULL;
+ALTER TABLE `brands` ADD COLUMN `business_model` VARCHAR(100) NULL;
+ALTER TABLE `brands` ADD COLUMN `legal_status` VARCHAR(255) NULL;
+ALTER TABLE `brands` ADD COLUMN `official_source_url` VARCHAR(500) NULL;
+ALTER TABLE `brands` ADD COLUMN `last_verified_at` DATETIME NULL;
+ALTER TABLE `brands` ADD COLUMN `seo_title` VARCHAR(255) NULL;
+ALTER TABLE `brands` ADD COLUMN `meta_description` VARCHAR(320) NULL;
+ALTER TABLE `brands` ADD COLUMN `is_indexable` TINYINT(1) DEFAULT 1;
+ALTER TABLE `brands` ADD COLUMN `updated_at` DATETIME NULL;
+ALTER TABLE `brands` ADD COLUMN `whatsapp_number` VARCHAR(30) NULL;
